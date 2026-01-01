@@ -1,0 +1,12 @@
+<div *ngIf="!showUserDetails">
+  <h2>Add User</h2>
+  <input #nameInput type="text" placeholder="Name">
+  <input #emailInput type="email" placeholder="Email">
+  <button (click)="addUser(nameInput.value, emailInput.value); nameInput.value=''; emailInput.value=''">Add</button>
+  <div *ngFor="let user of users">
+    <a href="#" (click)="viewUser(user)">{{user.name}} - {{user.email}}</a>
+  </div>
+</div>
+<div *ngIf="showUserDetails">
+  <app-user-details [user]="selectedUser" (backToUsers)="goBack()"></app-user-details>
+</div>
